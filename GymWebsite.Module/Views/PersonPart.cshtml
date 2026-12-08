@@ -1,0 +1,12 @@
+@model GymWebsite.Module.ViewModels.PersonPartViewModel
+
+<div class="card my-3 p-3 gym-card">
+    <h3>@Model.Name</h3>
+    <ul class="list-unstyled mb-0">
+        <li><strong>@T["Kezesség:"]</strong> @Model.Handedness</li>
+        @if (Model.BirthDate.HasValue)
+        {
+            <li><strong>@T["Születési dátum:"]</strong> @Model.BirthDate.Value.ToString("yyyy-MM-dd")</li>
+        }
+    </ul>
+</div>

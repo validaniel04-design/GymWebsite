@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GymWebsite.Module/GymWebsite.Module.csproj" />
+  <Project Path="GymWebsite.Theme/GymWebsite.Theme.csproj" />
+  <Project Path="GymWebsite/GymWebsite.csproj" />
+</Solution>

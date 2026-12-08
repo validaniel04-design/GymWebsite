@@ -1,0 +1,16 @@
+@model GymWebsite.Module.ViewModels.PersonPartViewModel
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">@T["Név"]</label>
+    <input asp-for="Name" class="form-control" />
+</div>
+
+<div class="mb-3">
+    <label asp-for="Handedness" class="form-label">@T["Kezesség"]</label>
+    <select asp-for="Handedness" class="form-select" asp-items="Html.GetEnumSelectList<GymWebsite.Module.Models.Handedness>()"></select>
+</div>
+
+<div class="mb-3">
+    <label asp-for="BirthDate" class="form-label">@T["Születési dátum"]</label>
+    <input asp-for="BirthDate" type="date" class="form-control" />
+</div>

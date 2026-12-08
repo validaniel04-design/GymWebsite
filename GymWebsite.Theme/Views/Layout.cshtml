@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="@Orchard.CultureName()">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+
+    <!-- Bootstrap 5 CSS a modern elrendezéshez -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <resources type="Meta" />
+    <resources type="HeadLink" />
+    <style asp-src="~/GymWebsite.Theme/Styles/site.css"></style>
+    <resources type="Stylesheet" />
+    <resources type="HeadScript" />
+
+    <style>
+            body {
+                background-color: #f8f9fa;
+                color: #212529;
+                font-family: system-ui, -apple-system, sans-serif;
+            }
+            header {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%);
+                color: white;
+                padding: 2.5rem 0;
+                margin-bottom: 2rem;
+                border-bottom: 4px solid #28a745;
+            }
+            img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            main {
+                min-height: 60vh;
+                background: white;
+                padding: 2rem;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+            footer {
+                background-color: #1a1a1a;
+                color: #adb5bd;
+                padding: 2rem 0;
+                margin-top: 3rem;
+                border-top: 1px solid #333;
+            }
+    </style>
+</head>
+<body dir="@Orchard.CultureDir()">
+    <header>
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">@Site.SiteName</h1>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <p class="lead text-success mt-2">@T["Üdvözlünk a Walley Gym felületén, {0}!", User.Identity.Name]</p>
+            }
+        </div>
+        @await DisplayAsync(await New.GymOpeningHours(Phone: "(70) 409 7872"))
+    </header>
+
+    <main class="container">
+        @await RenderSectionAsync("Messages", required: false)
+        @await RenderBodyAsync()
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            @await RenderSectionAsync("Footer", required: false)
+            <p class="small text-muted mt-2">&copy; @DateTime.UtcNow.Year - Walley Gym Halásztelek</p>
+        </div>
+    </footer>
+
+    <resources type="FootScript" />
+</body>
+</html>

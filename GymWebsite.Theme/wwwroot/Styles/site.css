@@ -1,0 +1,14 @@
+/* Walley Gym egyedi témastílus */
+.gym-card {
+    border-left: 5px solid #28a745;
+    transition: transform 0.2s ease-in-out;
+}
+
+    .gym-card:hover {
+        transform: translateY(-3px);
+    }
+
+.header-badge {
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
