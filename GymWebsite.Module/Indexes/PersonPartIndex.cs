@@ -19,10 +19,9 @@ public class PersonPartIndexProvider : IndexProvider<ContentItem>
         context.For<PersonPartIndex>()
             .Map(contentItem =>
             {
-                var personPart = contentItem.As<PersonPart>();
-                if (personPart == null)
+                if (!contentItem.TryGet<PersonPart>(out var personPart))
                 {
-                    return null;
+                    return null!;
                 }
 
                 return new PersonPartIndex

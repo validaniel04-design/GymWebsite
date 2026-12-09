@@ -1,14 +1,128 @@
-/* Walley Gym egyedi témastílus */
-.gym-card {
-    border-left: 5px solid #28a745;
-    transition: transform 0.2s ease-in-out;
+/* ===== VÁLI GYM MODERN UI ===== */
+.gym-hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(20, 83, 45, 0.78)), url('/media/Gym/54256192_2240045622989612_1923861739032543232_n.jpg?width=1600&height=700&rmode=crop') center/cover no-repeat;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 4.5rem 2.5rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
-    .gym-card:hover {
+.gym-section-title {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+}
+
+.gym-accent {
+    color: #16a34a;
+}
+
+/* Felszereltség kártyák */
+.gym-feature-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #22c55e;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #1e293b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .gym-feature-badge:hover {
         transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(22, 163, 74, 0.12);
     }
 
-.header-badge {
-    letter-spacing: 1px;
+.gym-feature-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Fotógaléria */
+.gym-gallery-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease;
+}
+
+    .gym-gallery-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .gym-gallery-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+
+.gym-gallery-caption {
+    color: #f8fafc;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Bérlet árlista kártyák */
+.gym-price-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    background: #ffffff;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+    .gym-price-card:hover {
+        transform: translateY(-4px);
+        border-color: #22c55e;
+    }
+
+    .gym-price-card.featured {
+        border: 2px solid #16a34a;
+        box-shadow: 0 10px 25px rgba(22, 163, 74, 0.15);
+        position: relative;
+    }
+
+.gym-price-amount {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* Órarend táblázat */
+.gym-schedule-table th {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.gym-class-slot {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 8px 6px;
     font-size: 0.85rem;
+}
+
+    .gym-class-slot strong {
+        color: #15803d;
+        display: block;
+    }
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 85px;
 }

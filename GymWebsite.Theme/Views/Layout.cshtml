@@ -1,77 +1,419 @@
+@addTagHelper *, OrchardCore.ResourceManagement
+@{
+    var isHomePage = Context.Request.Path == "/" || string.IsNullOrEmpty(Context.Request.Path.Value);
+}
 <!DOCTYPE html>
-<html lang="@Orchard.CultureName()">
+<html lang="hu">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@RenderTitleSegments(Site.SiteName, "before")</title>
+    <title>Váli Gym — Modern Edzőterem &amp; Fitnesz</title>
 
-    <!-- Bootstrap 5 CSS a modern elrendezéshez -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/GymWebsite.Theme/Styles/site.css" rel="stylesheet" />
 
     <resources type="Meta" />
     <resources type="HeadLink" />
-    <style asp-src="~/GymWebsite.Theme/Styles/site.css"></style>
     <resources type="Stylesheet" />
     <resources type="HeadScript" />
-
-    <style>
-            body {
-                background-color: #f8f9fa;
-                color: #212529;
-                font-family: system-ui, -apple-system, sans-serif;
-            }
-            header {
-                background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%);
-                color: white;
-                padding: 2.5rem 0;
-                margin-bottom: 2rem;
-                border-bottom: 4px solid #28a745;
-            }
-            img {
-                max-width: 100%;
-                height: auto;
-                border-radius: 8px;
-                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            }
-            main {
-                min-height: 60vh;
-                background: white;
-                padding: 2rem;
-                border-radius: 8px;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            }
-            footer {
-                background-color: #1a1a1a;
-                color: #adb5bd;
-                padding: 2rem 0;
-                margin-top: 3rem;
-                border-top: 1px solid #333;
-            }
-    </style>
 </head>
-<body dir="@Orchard.CultureDir()">
-    <header>
-        <div class="container text-center">
-            <h1 class="display-4 fw-bold">@Site.SiteName</h1>
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <p class="lead text-success mt-2">@T["Üdvözlünk a Walley Gym felületén, {0}!", User.Identity.Name]</p>
-            }
-        </div>
-        @await DisplayAsync(await New.GymOpeningHours(Phone: "(70) 409 7872"))
-    </header>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <main class="container">
+    <!-- Felső nyitvatartási sáv -->
+    @await DisplayAsync(await New.GymOpeningHours())
+
+    <!-- Fő navigáció -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="/">
+                <span class="text-success">VÁLI</span> GYM
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/#felszereltseg">Felszereltség</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#galeria">Galéria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#arlista">Árlista</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#orarend">Órarend</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#gyik">GYIK</a></li>
+                    <li class="nav-item"><a class="nav-link text-success fw-semibold" href="/edzoink">Edzőink</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="text-light small me-2">Üdv, <strong>@User.Identity.Name</strong>!</span>
+                    }
+                    <a class="btn btn-outline-success btn-sm" href="/admin">Admin felület</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Orchard Core Messages zóna (ShapeInjectionFilter + LoginGreeting értesítések) -->
+    <div class="container mt-3">
         @await RenderSectionAsync("Messages", required: false)
-        @await RenderBodyAsync()
+    </div>
+
+    <main class="flex-grow-1">
+        @if (isHomePage)
+        {
+            <!-- 1. HERO SZEKCIÓ -->
+            <section class="container mt-4">
+                <div class="gym-hero text-center text-lg-start">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <span class="badge bg-success mb-3 px-3 py-2 text-uppercase">Családias hangulat • Prémium géppark</span>
+                            <h1 class="display-4 fw-bold mb-3">Építsd fel a legjobb formád a Váli Gym-ben!</h1>
+                            <p class="lead mb-4 text-light opacity-75">
+                                Modern lapsúlyos és szabadsúlyos részleg, tágas kardió zóna, fehérjebár és ingyenes belső parkoló — kezdőknek és haladóknak egyaránt.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                                <a href="#arlista" class="btn btn-success btn-lg px-4 fw-semibold">Bérletárak &amp; Vásárlás</a>
+                                <a href="/edzoink" class="btn btn-outline-light btn-lg px-4">Ismerd meg az edzőket</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. KARDIÓ ÉS ERŐSÍTŐ FELSZERELTSÉG -->
+            <section id="felszereltseg" class="container my-5 py-3">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-5">
+                        <span class="text-uppercase fw-bold gym-accent small">Felszereltség &amp; Kényelem</span>
+                        <h2 class="display-6 gym-section-title mt-1 mb-3">KARDIÓ ÉS ERŐSÍTŐ RÉSZLEG</h2>
+                        <p class="text-muted">
+                            Több mint 270 m²-en, természetes fénnyel megvilágított edzőtérben várjuk a sportolni vágyókat. Gépparkunk a kezdő életmódváltóktól a haladó erőemelőkig minden igényt kiszolgál.
+                        </p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">🏋️</span>
+                                    <span>Modern Matrix &amp; lapsúlyos gépek</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">❤️</span>
+                                    <span>Kardió részleg &amp; futópadok</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">💪</span>
+                                    <span>Szabadsúlyos zóna &amp; erőkeret</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">🥤</span>
+                                    <span>Recepció &amp; táplálékkiegészítő bár</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">🔒</span>
+                                    <span>Tiszta, zárható öltözőszekrények</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="gym-feature-badge">
+                                    <span class="gym-feature-icon">🚗</span>
+                                    <span>Ingyenes, tágas belső parkoló</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FOTÓGALÉRIA (Orchard Core Media Library + ImageSharp átméretezés) -->
+            <section id="galeria" class="container my-5 py-3">
+                <div class="text-center mb-4">
+                    <span class="text-uppercase fw-bold gym-accent small">Nézz körbe nálunk</span>
+                    <h2 class="display-6 gym-section-title mt-1">TEREM GALÉRIA</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/54256192_2240045622989612_1923861739032543232_n.jpg?width=600&height=400&rmode=crop" alt="Kondicionáló részleg" />
+                            <div class="gym-gallery-caption">Kondicionáló részleg</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/61153690_2286674154993425_3105844581502025728_n.jpg?width=600&height=400&rmode=crop" alt="Lapsúlyos géppark" />
+                            <div class="gym-gallery-caption">Lapsúlyos géppark</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/54278978_2240034559657385_2895313556759117824_n.jpg?width=600&height=400&rmode=crop" alt="Szabadsúlyos zóna" />
+                            <div class="gym-gallery-caption">Tágas edzőtér</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/54518454_2240045682989606_5975973012678115328_n.jpg?width=600&height=400&rmode=crop" alt="Büfé és társalgó" />
+                            <div class="gym-gallery-caption">Recepció &amp; Fehérjebár</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/50288872_2202969730030535_4006464906684530688_n.jpg?width=600&height=400&rmode=crop" alt="Öltöző" />
+                            <div class="gym-gallery-caption">Modern öltözők</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gym-gallery-card">
+                            <img src="/media/Gym/61146264_2286674634993377_8751286613411102720_n.jpg?width=600&height=400&rmode=crop" alt="Udvar és parkoló" />
+                            <div class="gym-gallery-caption">Ingyenes belső parkoló</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ÁRLISTA & SZIMULÁLT ONLINE BÉRLETVÁSÁRLÁS -->
+            <section id="arlista" class="container my-5 py-3">
+                <div class="text-center mb-4">
+                    <span class="text-uppercase fw-bold gym-accent small">Átlátható konstrukciók</span>
+                    <h2 class="display-6 gym-section-title mt-1">BÉRLETÁRAK</h2>
+                    <p class="text-muted">SZÉP-kártya (OTP, MBH, K&amp;H) és bankkártyás fizetés elfogadott.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="gym-price-card d-flex flex-column">
+                            <h4 class="fw-bold">Napijegy</h4>
+                            <div class="gym-price-amount my-2">2 500 Ft</div>
+                            <p class="text-muted small">Ideális kipróbáláshoz vagy alkalmankénti edzéshez.</p>
+                            <ul class="list-unstyled text-muted small mb-4">
+                                <li class="mb-2">✔ Egyszeri belépés, időkorlát nélkül</li>
+                                <li class="mb-2">✔ Kondi és kardió részleg használata</li>
+                                <li class="mb-2">✔ Ingyenes belső parkolás</li>
+                            </ul>
+                            <button class="btn btn-outline-success mt-auto fw-semibold" data-bs-toggle="modal" data-bs-target="#buyPassModal" onclick="selectPass('Napijegy (2 500 Ft)')">
+                                Online igénylés
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gym-price-card featured d-flex flex-column">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3">Legnépszerűbb</span>
+                            <h4 class="fw-bold">Havi korlátlan bérlet</h4>
+                            <div class="gym-price-amount my-2 text-success">19 500 Ft</div>
+                            <p class="text-muted small">30 napig korlátlan belépés a nyitvatartási időben.</p>
+                            <ul class="list-unstyled text-muted small mb-4">
+                                <li class="mb-2">✔ Korlátlan belépés 30 napig</li>
+                                <li class="mb-2">✔ Teljes géppark + szabadsúlyos részleg</li>
+                                <li class="mb-2">✔ 10% kedvezmény a fehérjebárban</li>
+                                <li class="mb-2">✔ Ingyenes belső parkolás</li>
+                            </ul>
+                            <button class="btn btn-success mt-auto fw-semibold" data-bs-toggle="modal" data-bs-target="#buyPassModal" onclick="selectPass('Havi korlátlan bérlet (19 500 Ft)')">
+                                Online bérletvásárlás
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gym-price-card d-flex flex-column">
+                            <h4 class="fw-bold">10 alkalmas / Diák bérlet</h4>
+                            <div class="gym-price-amount my-2">16 000 Ft</div>
+                            <p class="text-muted small">Rugalmas felhasználás, 60 napig érvényes.</p>
+                            <ul class="list-unstyled text-muted small mb-4">
+                                <li class="mb-2">✔ 10 szabadon felhasználható alkalom</li>
+                                <li class="mb-2">✔ Diákoknak és nyugdíjasoknak is</li>
+                                <li class="mb-2">✔ Teljes terem- és öltözőhasználat</li>
+                            </ul>
+                            <button class="btn btn-outline-success mt-auto fw-semibold" data-bs-toggle="modal" data-bs-target="#buyPassModal" onclick="selectPass('10 alkalmas / Diák bérlet (16 000 Ft)')">
+                                Online igénylés
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. CSOPORTOS ÓRAREND -->
+            <section id="orarend" class="container my-5 py-3">
+                <div class="text-center mb-4">
+                    <span class="text-uppercase fw-bold gym-accent small">Közösségi edzések</span>
+                    <h2 class="display-6 gym-section-title mt-1">CSOPORTOS ÓRAREND</h2>
+                </div>
+                <div class="table-responsive shadow-sm rounded-3">
+                    <table class="table table-bordered bg-white mb-0 gym-schedule-table text-center align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 12%;">Időpont</th>
+                                <th>Hétfő</th>
+                                <th>Kedd</th>
+                                <th>Szerda</th>
+                                <th>Csütörtök</th>
+                                <th>Péntek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold bg-light">16:00</td>
+                                <td><div class="gym-class-slot"><strong>TRX Starter</strong>Nagy Eszter</div></td>
+                                <td class="text-muted small">—</td>
+                                <td><div class="gym-class-slot"><strong>TRX Starter</strong>Nagy Eszter</div></td>
+                                <td class="text-muted small">—</td>
+                                <td><div class="gym-class-slot"><strong>Funkcionális</strong>Nagy Eszter</div></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">17:30</td>
+                                <td><div class="gym-class-slot"><strong>Erőemelés alapok</strong>Kovács Péter</div></td>
+                                <td><div class="gym-class-slot"><strong>Kettlebell</strong>Szabó Gábor</div></td>
+                                <td><div class="gym-class-slot"><strong>Cross Training</strong>Kovács Péter</div></td>
+                                <td><div class="gym-class-slot"><strong>Kettlebell</strong>Szabó Gábor</div></td>
+                                <td><div class="gym-class-slot"><strong>Cross Training</strong>Kovács Péter</div></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">19:00</td>
+                                <td><div class="gym-class-slot"><strong>Köredzés</strong>Nagy Eszter</div></td>
+                                <td><div class="gym-class-slot"><strong>Testformáló</strong>Szabó Gábor</div></td>
+                                <td class="text-muted small">—</td>
+                                <td><div class="gym-class-slot"><strong>Köredzés</strong>Nagy Eszter</div></td>
+                                <td class="text-muted small">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. GYIK (ACCORDION) -->
+            <section id="gyik" class="container my-5 py-3">
+                <div class="text-center mb-4">
+                    <span class="text-uppercase fw-bold gym-accent small">Hasznos tudnivalók</span>
+                    <h2 class="display-6 gym-section-title mt-1">GYAKRAN ISMÉTELT KÉRDÉSEK</h2>
+                </div>
+                <div class="accordion shadow-sm" id="gymFaq">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Mit hozzak magammal az első edzésre?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#gymFaq">
+                            <div class="accordion-body text-muted">
+                                Tiszta váltócipőt, kényelmes sportruházatot, edzőtörölközőt (a gépek használatához kötelező) és egy kulacsot. Víz, izotóniás ital és fehérjeturmix a recepción is kapható.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Szükséges saját lakat az öltözőszekrényhez?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#gymFaq">
+                            <div class="accordion-body text-muted">
+                                Nem szükséges: az öltözőszekrények kulccsal zárhatók, a kulcsot belépéskor a recepción kapod meg a bérletedért cserébe.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Hol tudok parkolni, és mennyibe kerül?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#gymFaq">
+                            <div class="accordion-body text-muted">
+                                A terem saját, zárt, tágas belső udvari parkolóval rendelkezik, amely minden vendégünk számára teljesen ingyenes.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. KAPCSOLAT & TÉRKÉP -->
+            <section id="kapcsolat" class="container my-5 py-3">
+                <div class="row g-4 align-items-center bg-white p-4 rounded-4 shadow-sm border">
+                    <div class="col-md-5">
+                        <span class="text-uppercase fw-bold gym-accent small">Elérhetőség</span>
+                        <h3 class="gym-section-title mt-1 mb-3">Látogass el hozzánk!</h3>
+                        <p class="mb-2"><strong>Cím:</strong> 2314 Halásztelek, Sport utca 42. (demo cím)</p>
+                        <p class="mb-2"><strong>Telefon:</strong> +36 30 555 0192</p>
+                        <p class="mb-2"><strong>E-mail:</strong> info@valigym-demo.hu</p>
+                        <p class="mb-0"><strong>Nyitvatartás:</strong><br />Hétfő – Péntek: 06:00 – 21:00<br />Szombat – Vasárnap: 08:00 – 16:00</p>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                            <iframe src="https://maps.google.com/maps?q=Hal%C3%A1sztelek&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        }
+        else
+        {
+            <!-- Orchard Core CMS tartalom (aloldalak, PersonPage, /edzoink, Login stb.) -->
+            <div class="container my-4">
+                @await RenderBodyAsync()
+            </div>
+        }
     </main>
 
-    <footer>
-        <div class="container text-center">
-            @await RenderSectionAsync("Footer", required: false)
-            <p class="small text-muted mt-2">&copy; @DateTime.UtcNow.Year - Walley Gym Halásztelek</p>
+    <!-- Szimulált online bérletvásárlás modal -->
+    <div class="modal fade" id="buyPassModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold">Online bérletigénylés (Demo)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="passOrderForm" onsubmit="submitDemoPass(event)">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Kiválasztott bérlet</label>
+                            <input type="text" id="selectedPassInput" class="form-control fw-bold text-success" readonly />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Teljes név</label>
+                            <input type="text" id="buyerName" class="form-control" placeholder="Pl. Teszt Elek" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">E-mail cím</label>
+                            <input type="email" id="buyerEmail" class="form-control" placeholder="pelda@email.hu" required />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 fw-semibold py-2">Bérlet lefoglalása</button>
+                    </form>
+                    <div id="passOrderSuccess" class="alert alert-success d-none mt-3 mb-0">
+                        <h6 class="fw-bold mb-1">Sikeres igénylés!</h6>
+                        <p class="small mb-1">A virtuális belépőkódod elkészült, mutasd be a recepción:</p>
+                        <div id="generatedPassCode" class="fs-5 fw-bold font-monospace text-dark"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lábléc -->
+    <footer class="bg-dark text-secondary py-4 mt-auto">
+        <div class="container text-center small">
+            <div class="text-white fw-semibold mb-1">Váli Gym Edzőterem — ASP.NET Core &amp; Orchard Core CMS Demo</div>
+            <div>2314 Halásztelek, Sport utca 42. | Tel.: +36 30 555 0192 | info@valigym-demo.hu</div>
         </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            function selectPass(passName) {
+                document.getElementById('selectedPassInput').value = passName;
+                document.getElementById('passOrderForm').classList.remove('d-none');
+                document.getElementById('passOrderSuccess').classList.add('d-none');
+            }
+            function submitDemoPass(e) {
+                e.preventDefault();
+                var code = 'VG-2026-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('generatedPassCode').innerText = code;
+                document.getElementById('passOrderForm').classList.add('d-none');
+                document.getElementById('passOrderSuccess').classList.remove('d-none');
+            }
+    </script>
 
     <resources type="FootScript" />
 </body>

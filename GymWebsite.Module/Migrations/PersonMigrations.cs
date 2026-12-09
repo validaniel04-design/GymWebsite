@@ -75,4 +75,14 @@ public class PersonMigrations : DataMigration
 
         return 3;
     }
+
+    // 4. verziójú migráció: ContentItemId oszlop hozzáadása a PersonPartIndex táblához
+    public async Task<int> UpdateFrom3Async()
+    {
+        await SchemaBuilder.AlterIndexTableAsync<PersonPartIndex>(table => table
+            .AddColumn<string>(nameof(PersonPartIndex.ContentItemId), column => column.WithLength(26))
+        );
+
+        return 4;
+    }
 }
